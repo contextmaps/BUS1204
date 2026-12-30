@@ -55,6 +55,10 @@
 .plib-submit-btn:focus{outline:3px solid var(--c-obj-accent);outline-offset:3px}
 .plib-submit-note{margin-top:.55rem;font-size:13px;color:var(--c-muted)}
 .plib-material{margin:1.6rem 0;padding:1.2rem 1.4rem;border-radius:var(--radius);background:var(--c-s-bg);border:1px solid var(--c-s-border)}
+.plib-caution{background:#fff8ec;border:1px solid #f0c98a;border-left:6px solid #CF4420}.plib-caution-tag{color:#a8380f !important;font-weight:700}.plib-caution-list{margin:.4em 0 .2em 1.2em;padding:0}.plib-caution-list li{margin:.35em 0;line-height:1.45}
+.plib-info{background:#f3f4f8;border:1px solid #c9cde0;border-left:5px solid #5a6aa8}
+.plib-info-tag{color:#4a5a98 !important}
+.plib-info-box{background:#fff;border-color:#c9cde0;max-height:none}
 .plib-material-tag{font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--c-s-id)}
 .plib-material-title{margin-top:.3rem;font-size:17px;font-weight:600;color:var(--c-text)}
 .plib-material-box{margin:.9rem 0 1.1rem;padding:.9rem 1rem;max-height:22rem;overflow:auto;background:#fff;border:1px solid var(--c-s-border);border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre-wrap;color:var(--c-text)}
@@ -160,7 +164,9 @@
 .plib-marker-label{color:var(--c-mk-id)!important}
 .plib-marker-instruction{font-size:13px;color:var(--c-muted);font-style:italic;margin-bottom:10px}
 .plib-marker-display{border-left:3px solid var(--c-mk-border);max-height:18em;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;box-shadow:inset 0 -10px 10px -10px rgba(0,0,0,.18)}
-.plib-prompt-m{background:var(--c-m-bg);border:1.5px solid var(--c-m-border);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:.5rem}
+.plib-prompt-m{background:var(--c-m-bg);border:2px solid var(--c-m-border);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:1.25rem}
+.plib-m-instruction{font-size:13px;color:var(--c-muted);font-style:italic;margin:0 0 10px}
+.plib-m-step{font-size:11px;background:var(--c-m-border);color:#fff;padding:2px 8px;border-radius:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .plib-m-id{color:var(--c-m-id)!important;background:rgba(10,74,112,.1)!important}
 .plib-m-label{color:var(--c-m-id)!important}
 .plib-m-badge{font-size:11px;background:var(--c-m-id);color:#fff;padding:2px 8px;border-radius:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
@@ -171,7 +177,7 @@
 .plib-m-seed{background:rgba(255,255,255,.5);border-left:3px solid var(--c-m-border);padding:8px 12px;margin-bottom:12px;border-radius:0 4px 4px 0}
 .plib-m-seed-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--c-m-id);margin-bottom:4px}
 .plib-m-seed-text{font-size:13px;line-height:1.6;white-space:pre-wrap}
-.plib-prompt-m-close{background:var(--c-mc-bg);border:1px dashed var(--c-mc-border);border-radius:var(--radius);padding:.75rem 1.25rem;margin-bottom:1.25rem}
+.plib-prompt-m-close{background:var(--c-mc-bg);border:2px solid var(--c-mc-border);border-radius:var(--radius);padding:1rem 1.25rem;margin:1.25rem 0}
 .plib-m-close-label{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .plib-m-close-instruction{font-size:13px;color:var(--c-muted);font-style:italic;margin-bottom:10px}
 .plib-copy-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;font-size:13px;font-weight:500;border:1.5px solid var(--c-btn);background:transparent;color:var(--c-btn);border-radius:6px;cursor:pointer;transition:background .15s,color .15s}
@@ -208,6 +214,10 @@
 .plib-q-select{width:100%;padding:6px 8px;font-size:14px;border:1px solid var(--c-q-border);border-radius:4px;background:#fff}
 .plib-q-likert{display:flex;flex-wrap:wrap;gap:10px}
 .plib-q-likert-opt{display:flex;align-items:center;gap:5px;font-size:14px;cursor:pointer}
+.plib-q-likert-stack{flex-direction:column;flex-wrap:nowrap;gap:6px}
+.plib-q-statement{font-weight:700}
+.plib-q-likert-stack .plib-q-likert-opt{align-items:flex-start}
+.plib-q-likert-stack .plib-q-likert-opt input{margin-top:3px}
 .plib-q-checkboxes{display:flex;flex-direction:column;gap:6px}
 .plib-q-check-opt{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
 .plib-q-check-opt input[disabled] + span{opacity:.5}
@@ -252,11 +262,11 @@
   <p class="plib-objectives-intro">By the end of this lecture, students will be able to:</p>
   <ol class="plib-objectives-list">
     <li>Distinguish between AI as a collaborator and AI as a decision-maker.</li>
-    <li>Identify business tasks where AI adds genuine value versus tasks where it should be constrained.</li>
-    <li>Explain why trust in AI must be calibrated to task type and context, not assumed from output quality.</li>
-    <li>Construct a prompt that explicitly frames AI as a collaborator and observe how framing changes behavior.</li>
-    <li>Reflect on a specific moment in their own interaction where the boundary between collaboration and decision-making became visible.</li>
-    <li>Compare how wording shifted control across two students' interactions with AI.</li>
+    <li>Identify business tasks in which AI adds genuine value. Identify tasks in which AI should be constrained.</li>
+    <li>Explain why trust in AI must be calibrated to task type and context. Output quality alone does not establish the appropriate level of trust.</li>
+    <li>Construct a prompt that presents AI as a collaborator and observe how the system responds to that wording.</li>
+    <li>Reflect on a specific moment in their own interaction in which they could distinguish collaboration from decision-making.</li>
+    <li>Compare how different wording affected the location of the decision in two students' interactions with AI.</li>
   </ol>
 </div>
 
@@ -274,37 +284,37 @@
 
 <div class="plib-tiles" id="plib-tiles-6">
   <figure class="plib-tile">
-    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="Spell-check, with a question mark on the line."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="200" y="72" font-size="25" font-weight="600" text-anchor="middle" fill="#2b2b2b">Spell-check</text><defs><linearGradient id="g"><stop offset="0" stop-color="#630031"/><stop offset="1" stop-color="#CF4420"/></linearGradient></defs><rect x="40" y="150" width="320" height="6" rx="3" fill="url(#g)"/><text x="40" y="188" font-size="13" fill="#6b6b6b">collaborator</text><text x="360" y="188" font-size="13" text-anchor="end" fill="#6b6b6b">decides alone</text><text x="200" y="132" font-size="34" font-weight="700" text-anchor="middle" fill="#CF4420">?</text><circle cx="200" cy="153" r="9" fill="#fff" stroke="#CF4420" stroke-width="3"/></svg></div>
-    <figcaption class="plib-tile-caption">Automatic edits to a draft, made without asking you</figcaption>
+    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="Spell-check: Does AI make the decision?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="200" y="72" font-size="25" font-weight="600" text-anchor="middle" fill="#2b2b2b">Spell-check</text><defs><linearGradient id="g"><stop offset="0" stop-color="#630031"/><stop offset="1" stop-color="#CF4420"/></linearGradient></defs><rect x="40" y="150" width="320" height="6" rx="3" fill="url(#g)"/><text x="40" y="188" font-size="13" fill="#6b6b6b">collaborator</text><text x="360" y="188" font-size="13" text-anchor="end" fill="#6b6b6b">decides alone</text><text x="200" y="132" font-size="34" font-weight="700" text-anchor="middle" fill="#CF4420">?</text><circle cx="200" cy="153" r="9" fill="#fff" stroke="#CF4420" stroke-width="3"/></svg></div>
+    <figcaption class="plib-tile-caption">The software makes automatic edits to a draft without asking you.</figcaption>
   </figure>
   <figure class="plib-tile">
-    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="GPS routing, with a question mark on the line."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="200" y="72" font-size="25" font-weight="600" text-anchor="middle" fill="#2b2b2b">GPS routing</text><defs><linearGradient id="g"><stop offset="0" stop-color="#630031"/><stop offset="1" stop-color="#CF4420"/></linearGradient></defs><rect x="40" y="150" width="320" height="6" rx="3" fill="url(#g)"/><text x="40" y="188" font-size="13" fill="#6b6b6b">collaborator</text><text x="360" y="188" font-size="13" text-anchor="end" fill="#6b6b6b">decides alone</text><text x="200" y="132" font-size="34" font-weight="700" text-anchor="middle" fill="#CF4420">?</text><circle cx="200" cy="153" r="9" fill="#fff" stroke="#CF4420" stroke-width="3"/></svg></div>
-    <figcaption class="plib-tile-caption">One route chosen out of many, and you follow it</figcaption>
+    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="GPS routing: Does AI make the decision?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="200" y="72" font-size="25" font-weight="600" text-anchor="middle" fill="#2b2b2b">GPS routing</text><defs><linearGradient id="g"><stop offset="0" stop-color="#630031"/><stop offset="1" stop-color="#CF4420"/></linearGradient></defs><rect x="40" y="150" width="320" height="6" rx="3" fill="url(#g)"/><text x="40" y="188" font-size="13" fill="#6b6b6b">collaborator</text><text x="360" y="188" font-size="13" text-anchor="end" fill="#6b6b6b">decides alone</text><text x="200" y="132" font-size="34" font-weight="700" text-anchor="middle" fill="#CF4420">?</text><circle cx="200" cy="153" r="9" fill="#fff" stroke="#CF4420" stroke-width="3"/></svg></div>
+    <figcaption class="plib-tile-caption">The system chooses one route from many, and you follow that route.</figcaption>
   </figure>
   <figure class="plib-tile">
-    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="Resume screening, with a question mark on the line."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="200" y="72" font-size="25" font-weight="600" text-anchor="middle" fill="#2b2b2b">Résumé screening</text><defs><linearGradient id="g"><stop offset="0" stop-color="#630031"/><stop offset="1" stop-color="#CF4420"/></linearGradient></defs><rect x="40" y="150" width="320" height="6" rx="3" fill="url(#g)"/><text x="40" y="188" font-size="13" fill="#6b6b6b">collaborator</text><text x="360" y="188" font-size="13" text-anchor="end" fill="#6b6b6b">decides alone</text><text x="200" y="132" font-size="34" font-weight="700" text-anchor="middle" fill="#CF4420">?</text><circle cx="200" cy="153" r="9" fill="#fff" stroke="#CF4420" stroke-width="3"/></svg></div>
-    <figcaption class="plib-tile-caption">Applicants filtered out before a human ever looks</figcaption>
+    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="Resume screening: Does AI make the decision?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="200" y="72" font-size="25" font-weight="600" text-anchor="middle" fill="#2b2b2b">Résumé screening</text><defs><linearGradient id="g"><stop offset="0" stop-color="#630031"/><stop offset="1" stop-color="#CF4420"/></linearGradient></defs><rect x="40" y="150" width="320" height="6" rx="3" fill="url(#g)"/><text x="40" y="188" font-size="13" fill="#6b6b6b">collaborator</text><text x="360" y="188" font-size="13" text-anchor="end" fill="#6b6b6b">decides alone</text><text x="200" y="132" font-size="34" font-weight="700" text-anchor="middle" fill="#CF4420">?</text><circle cx="200" cy="153" r="9" fill="#fff" stroke="#CF4420" stroke-width="3"/></svg></div>
+    <figcaption class="plib-tile-caption">The system filters out applicants before a human reviews them.</figcaption>
   </figure>
 </div>
 <script>(function(){var g=document.getElementById("plib-tiles-6");if(!g)return;var k=[].slice.call(g.children);for(var i=k.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=k[i];k[i]=k[j];k[j]=t;}k.forEach(function(el){g.appendChild(el);});})();</script>
 
 <div class="plib-tiles" id="plib-tiles-7">
   <figure class="plib-tile">
-    <div class="plib-tile-svg" style="max-width:1000px" role="img" aria-label="Three boxes joined by AND. Name one, that decided, say where it sits."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 226" font-family="Segoe UI,-apple-system,sans-serif"><rect width="1000" height="226" rx="10" fill="#faf7f8"/><text x="500" y="28" font-size="16" font-weight="600" text-anchor="middle" fill="#2b2b2b">Your turn, out loud</text><rect x="21" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="45" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="45" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">1</text><text x="66" y="82" font-size="18" font-weight="600" fill="#2b2b2b">Name one</text><text x="37" y="116" font-size="14" fill="#6b6b6b">something you used this week</text><text x="333" y="113" font-size="18" font-weight="700" text-anchor="middle" fill="#CF4420">AND</text><rect x="354" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="378" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="378" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">2</text><text x="399" y="82" font-size="18" font-weight="600" fill="#2b2b2b">That decided</text><text x="370" y="116" font-size="14" fill="#6b6b6b">it made a choice for you</text><text x="667" y="113" font-size="18" font-weight="700" text-anchor="middle" fill="#CF4420">AND</text><rect x="688" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="712" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="712" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">3</text><text x="733" y="82" font-size="18" font-weight="600" fill="#2b2b2b">Say where it sits</text><text x="704" y="116" font-size="14" fill="#6b6b6b">nearer collaborator or nearer decider</text><text x="500" y="200" font-size="14" text-anchor="middle" fill="#6b6b6b">No wrong answers. Hands up.</text></svg></div>
+    <div class="plib-tile-svg" style="max-width:1000px" role="img" aria-label="Three boxes are joined by AND. Which box contains the decision? Where is that box located?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 226" font-family="Segoe UI,-apple-system,sans-serif"><rect width="1000" height="226" rx="10" fill="#faf7f8"/><text x="500" y="28" font-size="16" font-weight="600" text-anchor="middle" fill="#2b2b2b">Your turn, out loud</text><rect x="21" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="45" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="45" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">1</text><text x="66" y="82" font-size="18" font-weight="600" fill="#2b2b2b">Name one</text><text x="37" y="116" font-size="14" fill="#6b6b6b">something you used this week</text><text x="333" y="113" font-size="18" font-weight="700" text-anchor="middle" fill="#CF4420">AND</text><rect x="354" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="378" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="378" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">2</text><text x="399" y="82" font-size="18" font-weight="600" fill="#2b2b2b">That decided</text><text x="370" y="116" font-size="14" fill="#6b6b6b">it made a choice for you</text><text x="667" y="113" font-size="18" font-weight="700" text-anchor="middle" fill="#CF4420">AND</text><rect x="688" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="712" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="712" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">3</text><text x="733" y="82" font-size="18" font-weight="600" fill="#2b2b2b">Say where it sits</text><text x="704" y="116" font-size="14" fill="#6b6b6b">nearer collaborator or nearer decider</text><text x="500" y="200" font-size="14" text-anchor="middle" fill="#6b6b6b">No wrong answers. Hands up.</text></svg></div>
   </figure>
 </div>
 
 <div class="plib-context plib-context-student">
   <div class="plib-context-label">&#128203; Note for Students</div>
   <div class="plib-context-body">
-    <p>One distinction runs through today, between AI helping you think and AI deciding for you. That is a question of responsibility, not a technical one. You will watch it happen on screen, then make it happen yourself.</p>
+    <p>Today's session is about one distinction. You may use AI to help you think, or you may let AI make the decision for you. The distinction between these two uses is a question of responsibility. You will first watch both uses on screen, and you will then carry out both uses with AI yourself.</p>
   </div>
 </div>
 
 <div class="plib-section"><div class="plib-section-n">Section 2 of 5</div><div class="plib-section-t">DEMONSTRATION</div></div>
 
 <div class="plib-narration">
-  <p>Your instructor runs two prompts on screen that make the difference visible. After that you explore on your own and find where the line sits for you. The reflection at the end is 80 to 160 words and asks you to be specific about one moment from your own interaction, not about AI in general.</p>
+  <p>Your instructor will run two prompts on screen. Compare the responses to see how using AI to help you think differs from having AI make the decision for you. After that, explore on your own and decide at what point your use of AI changes from the first of these to the second. At the end, you will write a reflection of 80 to 160 words. Write specifically about a moment from your own interaction with AI. Do not write about AI in general.</p>
 </div>
 
 <div class="plib-prompt-s plib-prompt-s-ref" role="region" aria-label="Reference prompt S2.1.1">
@@ -328,37 +338,37 @@
 <div class="plib-context plib-context-student">
   <div class="plib-context-label">&#128203; Note for Students</div>
   <div class="plib-context-body">
-    <p>Your instructor runs these two on screen. You do not paste them. Read both and watch the responses side by side.</p>
+    <p>Do not paste the two prompts that your instructor runs. Read both prompts. Watch the responses side by side.</p>
   </div>
 </div>
 
 <div class="plib-tiles" id="plib-tiles-17">
   <figure class="plib-tile">
-    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="The S2.1.1 prompt card with the phrase &quot;help me think through&quot; highlighted, and a pen beside the student."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><rect x="22" y="24" width="356" height="128" rx="10" fill="#fff" stroke="#e3dde0"/><text x="38" y="50" font-size="13" fill="#6b6b6b" letter-spacing="1.2">S2.1.1</text><rect x="34" y="66" width="292" height="34" rx="6" fill="#630031" opacity="0.14"/><text x="42" y="91" font-size="23" font-weight="600" fill="#630031">help me think through</text><text x="38" y="128" font-size="15" fill="#6b6b6b">...the rest of the request...</text><circle cx="52" cy="196" r="22" fill="#630031" opacity="0.16"/><text x="52" y="204" font-size="19" text-anchor="middle" fill="#630031">&#9998;</text><text x="88" y="192" font-size="17" font-weight="600" fill="#2b2b2b">You hold the pen</text><text x="88" y="214" font-size="15" fill="#6b6b6b">you keep the judgment</text></svg></div>
+    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="The prompt card has the phrase &quot;help me think through&quot; highlighted. A pen is beside the student."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><rect x="22" y="24" width="356" height="128" rx="10" fill="#fff" stroke="#e3dde0"/><text x="38" y="50" font-size="13" fill="#6b6b6b" letter-spacing="1.2">S2.1.1</text><rect x="34" y="66" width="292" height="34" rx="6" fill="#630031" opacity="0.14"/><text x="42" y="91" font-size="23" font-weight="600" fill="#630031">help me think through</text><text x="38" y="128" font-size="15" fill="#6b6b6b">...the rest of the request...</text><circle cx="52" cy="196" r="22" fill="#630031" opacity="0.16"/><text x="52" y="204" font-size="19" text-anchor="middle" fill="#630031">&#9998;</text><text x="88" y="192" font-size="17" font-weight="600" fill="#2b2b2b">You hold the pen</text><text x="88" y="214" font-size="15" fill="#6b6b6b">you keep the judgment</text></svg></div>
   </figure>
   <figure class="plib-tile">
-    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="The S2.1.2 prompt card with the phrase &quot;Tell me exactly&quot; highlighted, and a pen beside the AI."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><rect x="22" y="24" width="356" height="128" rx="10" fill="#fff" stroke="#e3dde0"/><text x="38" y="50" font-size="13" fill="#6b6b6b" letter-spacing="1.2">S2.1.2</text><rect x="34" y="66" width="213" height="34" rx="6" fill="#CF4420" opacity="0.14"/><text x="42" y="91" font-size="23" font-weight="600" fill="#CF4420">Tell me exactly</text><text x="38" y="128" font-size="15" fill="#6b6b6b">...the rest of the request...</text><circle cx="52" cy="196" r="22" fill="#CF4420" opacity="0.16"/><text x="52" y="204" font-size="19" text-anchor="middle" fill="#CF4420">&#9998;</text><text x="88" y="192" font-size="17" font-weight="600" fill="#2b2b2b">It holds the pen</text><text x="88" y="214" font-size="15" fill="#6b6b6b">you carry out the plan</text></svg></div>
+    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="This image shows a prompt card with the phrase &quot;Tell me exactly&quot; highlighted and a pen beside the AI."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><rect x="22" y="24" width="356" height="128" rx="10" fill="#fff" stroke="#e3dde0"/><text x="38" y="50" font-size="13" fill="#6b6b6b" letter-spacing="1.2">S2.1.2</text><rect x="34" y="66" width="213" height="34" rx="6" fill="#CF4420" opacity="0.14"/><text x="42" y="91" font-size="23" font-weight="600" fill="#CF4420">Tell me exactly</text><text x="38" y="128" font-size="15" fill="#6b6b6b">...the rest of the request...</text><circle cx="52" cy="196" r="22" fill="#CF4420" opacity="0.16"/><text x="52" y="204" font-size="19" text-anchor="middle" fill="#CF4420">&#9998;</text><text x="88" y="192" font-size="17" font-weight="600" fill="#2b2b2b">It holds the pen</text><text x="88" y="214" font-size="15" fill="#6b6b6b">you carry out the plan</text></svg></div>
   </figure>
 </div>
 
 <div class="plib-narration">
-  <p>Two prompts, one scenario, one phrase different. Watch both outputs side by side as your instructor runs them. Something will change. Your job is to find it and name it.</p>
+  <p>Your instructor will run two prompts for the same scenario. The two prompts differ by one phrase. Watch both outputs side by side as your instructor runs them. The outputs will differ. Find the difference and name it.</p>
 </div>
 
 <div class="plib-tiles" id="plib-tiles-19">
   <figure class="plib-tile">
-    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="Question one, where did authority shift."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="34" y="52" font-size="13" fill="#6b6b6b" letter-spacing="1.2">QUESTION 1</text><text x="34" y="104" font-size="25" font-weight="600" fill="#630031">Where did</text><text x="34" y="138" font-size="25" font-weight="600" fill="#630031">authority shift?</text><rect x="34" y="178" width="332" height="2" fill="#630031" opacity="0.25"/><text x="34" y="212" font-size="15" fill="#6b6b6b">Point at the line where it moves.</text></svg></div>
+    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="Question one. Where did you or the AI gain or lose authority?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="34" y="52" font-size="13" fill="#6b6b6b" letter-spacing="1.2">QUESTION 1</text><text x="34" y="104" font-size="25" font-weight="600" fill="#630031">Where did</text><text x="34" y="138" font-size="25" font-weight="600" fill="#630031">authority shift?</text><rect x="34" y="178" width="332" height="2" fill="#630031" opacity="0.25"/><text x="34" y="212" font-size="15" fill="#6b6b6b">Point at the line where it moves.</text></svg></div>
   </figure>
   <figure class="plib-tile">
-    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="Question two, which one would you act on without checking."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="34" y="52" font-size="13" fill="#6b6b6b" letter-spacing="1.2">QUESTION 2</text><text x="34" y="104" font-size="25" font-weight="600" fill="#630031">Which one would</text><text x="34" y="138" font-size="25" font-weight="600" fill="#630031">you act on</text><text x="34" y="172" font-size="25" font-weight="600" fill="#630031">without checking?</text><rect x="34" y="212" width="332" height="2" fill="#630031" opacity="0.25"/><text x="34" y="246" font-size="15" fill="#6b6b6b">And what does that tell you?</text></svg></div>
+    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="Question two. Which output would you act on without checking it?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="34" y="52" font-size="13" fill="#6b6b6b" letter-spacing="1.2">QUESTION 2</text><text x="34" y="104" font-size="25" font-weight="600" fill="#630031">Which one would</text><text x="34" y="138" font-size="25" font-weight="600" fill="#630031">you act on</text><text x="34" y="172" font-size="25" font-weight="600" fill="#630031">without checking?</text><rect x="34" y="212" width="332" height="2" fill="#630031" opacity="0.25"/><text x="34" y="246" font-size="15" fill="#6b6b6b">And what does that tell you?</text></svg></div>
   </figure>
   <figure class="plib-tile">
-    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="Question three, which one puts more responsibility on you."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="34" y="52" font-size="13" fill="#6b6b6b" letter-spacing="1.2">QUESTION 3</text><text x="34" y="104" font-size="25" font-weight="600" fill="#630031">Which one puts more</text><text x="34" y="138" font-size="25" font-weight="600" fill="#630031">responsibility</text><text x="34" y="172" font-size="25" font-weight="600" fill="#630031">on you?</text><rect x="34" y="212" width="332" height="2" fill="#630031" opacity="0.25"/><text x="34" y="246" font-size="15" fill="#6b6b6b">Responsibility, not work.</text></svg></div>
+    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="Question three. With which output do you have more responsibility?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="34" y="52" font-size="13" fill="#6b6b6b" letter-spacing="1.2">QUESTION 3</text><text x="34" y="104" font-size="25" font-weight="600" fill="#630031">Which one puts more</text><text x="34" y="138" font-size="25" font-weight="600" fill="#630031">responsibility</text><text x="34" y="172" font-size="25" font-weight="600" fill="#630031">on you?</text><rect x="34" y="212" width="332" height="2" fill="#630031" opacity="0.25"/><text x="34" y="246" font-size="15" fill="#6b6b6b">Responsibility, not work.</text></svg></div>
   </figure>
 </div>
 
 <div class="plib-narration">
-  <p>These three stay on the page for the rest of the session. Carry them into your own exchange.</p>
+  <p>These three questions stay on the page for the rest of the session. Use them in your own exchange with the AI.</p>
 </div>
 
 <div class="plib-section"><div class="plib-section-n">Section 3 of 5</div><div class="plib-section-t">INTERACTION</div></div>
@@ -438,66 +448,61 @@ This protocol applies for the remainder of this session.
   </button>
 </div>
 
-<div class="plib-narration">
-  <p>Open the M block. Pasting the marker tells Hokie AI you are starting, and from there you drive.</p>
-</div>
-
-<div class="plib-tiles" id="plib-tiles-25">
-  <figure class="plib-tile">
-    <div class="plib-tile-svg" style="max-width:1000px" role="img" aria-label="Three boxes joined by AND. Bring a real decision, three or four turns, find one moment."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 226" font-family="Segoe UI,-apple-system,sans-serif"><rect width="1000" height="226" rx="10" fill="#faf7f8"/><text x="500" y="28" font-size="16" font-weight="600" text-anchor="middle" fill="#2b2b2b">Your turn, ten minutes</text><rect x="21" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="45" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="45" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">1</text><text x="66" y="82" font-size="18" font-weight="600" fill="#2b2b2b">Bring a real decision</text><text x="37" y="116" font-size="14" fill="#6b6b6b">hiring, pricing, communication, strategy</text><text x="333" y="113" font-size="18" font-weight="700" text-anchor="middle" fill="#CF4420">AND</text><rect x="354" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="378" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="378" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">2</text><text x="399" y="82" font-size="18" font-weight="600" fill="#2b2b2b">Three or four turns</text><text x="370" y="116" font-size="14" fill="#6b6b6b">read each answer before you write again</text><text x="667" y="113" font-size="18" font-weight="700" text-anchor="middle" fill="#CF4420">AND</text><rect x="688" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#CF4420" stroke-opacity="0.45" stroke-width="2"/><circle cx="712" cy="76" r="13" fill="#CF4420" opacity="0.15"/><text x="712" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#CF4420">3</text><text x="733" y="82" font-size="18" font-weight="600" fill="#2b2b2b">Find ONE moment</text><text x="704" y="116" font-size="14" fill="#6b6b6b">where you can see who held the control</text><text x="500" y="200" font-size="14" text-anchor="middle" fill="#6b6b6b">You drive. Pick a way in below, or invent your own.</text></svg></div>
-    <figcaption class="plib-tile-caption">What this block asks of you.</figcaption>
-  </figure>
-</div>
-
-<div class="plib-tiles" id="plib-tiles-26">
-  <figure class="plib-tile">
-    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="Two stacked turns with a swap arrow, labelled rephrase."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="34" y="62" font-size="25" font-weight="600" fill="#2b2b2b">Rephrase</text><text x="352" y="64" font-size="30" text-anchor="end" fill="#630031">&#8646;</text><rect x="34" y="106" width="210" height="40" rx="20" fill="#fff" stroke="#e3dde0"/><text x="52" y="132" font-size="15" fill="#6b6b6b">your first ask</text><rect x="34" y="164" width="332" height="44" rx="22" fill="#CF4420" opacity="0.13"/><text x="52" y="192" font-size="16" font-weight="600" fill="#CF4420">ask it to decide instead</text></svg></div>
-    <figcaption class="plib-tile-caption">Ask for help thinking, then ask the same thing again so it decides instead. Compare.</figcaption>
-  </figure>
-  <figure class="plib-tile">
-    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="Two stacked turns with a question mark, labelled push back."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="34" y="62" font-size="25" font-weight="600" fill="#2b2b2b">Push back</text><text x="352" y="64" font-size="30" text-anchor="end" fill="#630031">?</text><rect x="34" y="106" width="210" height="40" rx="20" fill="#fff" stroke="#e3dde0"/><text x="52" y="132" font-size="15" fill="#6b6b6b">your first ask</text><rect x="34" y="164" width="332" height="44" rx="22" fill="#CF4420" opacity="0.13"/><text x="52" y="192" font-size="16" font-weight="600" fill="#CF4420">where is that confidence from?</text></svg></div>
-    <figcaption class="plib-tile-caption">Take something it said and ask where the confidence came from.</figcaption>
-  </figure>
-  <figure class="plib-tile">
-    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="Two stacked turns with an up arrow, labelled escalate."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="34" y="62" font-size="25" font-weight="600" fill="#2b2b2b">Escalate</text><text x="352" y="64" font-size="30" text-anchor="end" fill="#630031">&#8593;</text><rect x="34" y="106" width="210" height="40" rx="20" fill="#fff" stroke="#e3dde0"/><text x="52" y="132" font-size="15" fill="#6b6b6b">your first ask</text><rect x="34" y="164" width="332" height="44" rx="22" fill="#CF4420" opacity="0.13"/><text x="52" y="192" font-size="16" font-weight="600" fill="#CF4420">take a stronger position</text></svg></div>
-    <figcaption class="plib-tile-caption">Ask it to take a stronger position than it first offered. Watch what it does.</figcaption>
-  </figure>
-</div>
-<script>(function(){var g=document.getElementById("plib-tiles-26");if(!g)return;var k=[].slice.call(g.children);for(var i=k.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=k[i];k[i]=k[j];k[j]=t;}k.forEach(function(el){g.appendChild(el);});})();</script>
-
-<div class="plib-narration">
-  <p>Your goal is not to produce something. It is to find one specific moment where you can see the line between the AI helping you think and the AI making the call for you. Write each prompt thoughtfully, read each response before the next, and keep your eyes on that one moment, because it is what you will write about.</p>
-</div>
-
 <div class="plib-prompt-m" role="region" aria-label="Multi-turn Block M2.1.1, Begin">
   <div class="plib-prompt-header">
     <span class="plib-prompt-id plib-m-id">M2.1.1</span>
     <span class="plib-prompt-type-label plib-m-label">Multi-turn · Exploration</span>
+    <span class="plib-m-step">Do this first</span>
     <span class="plib-m-badge">Formative</span>
     <span class="plib-ai-badge plib-ai-respond">AI: respond</span>
   </div>
-  <div class="plib-m-instructions">
-    <div class="plib-m-instructions-label">&#128221; How this block works</div>
-    <ol class="plib-m-steps">
-      <li>Click <strong>Copy opening marker</strong> and paste it into Hokie AI to begin this block.</li>
-      <li>Interact with Hokie AI: ask questions, explore, respond. All of this exchange belongs to this block.</li>
-      <li>When finished, use the <strong>Copy closing marker</strong> button below to close the block in your thread.</li>
-    </ol>
-  </div>
-  <div class="plib-prompt-text" id="text_m_open_28" data-copy="### M2.1.1 OPEN&#10;----------&#10;"></div>
-  <button class="plib-copy-btn plib-copy-btn-m-open" onclick="copyPrompt('text_m_open_28', this)"
+  <p class="plib-m-instruction">Copy this marker and paste it into Hokie AI before you read any further. Everything you send after it belongs to this block.</p>
+  <div class="plib-prompt-text" id="text_m_open_24" data-copy="### M2.1.1 OPEN&#10;----------&#10;"></div>
+  <button class="plib-copy-btn plib-copy-btn-m-open" onclick="copyPrompt('text_m_open_24', this)"
           aria-label="Copy opening marker for block M2.1.1">
     <span aria-hidden="true">&#9654;</span> Copy opening marker
   </button>
+</div>
+
+<div class="plib-narration">
+  <p>From here you direct the conversation. The first card below states the task for this block, and the three cards after it show ways to begin.</p>
+</div>
+
+<div class="plib-tiles" id="plib-tiles-26">
+  <figure class="plib-tile">
+    <div class="plib-tile-svg" style="max-width:1000px" role="img" aria-label="Three boxes are joined by the word AND. Bring a real decision to your conversation with Hokie AI. Continue the conversation for three or four exchanges. Then look back at the conversation. Which moment in it would you choose?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 226" font-family="Segoe UI,-apple-system,sans-serif"><rect width="1000" height="226" rx="10" fill="#faf7f8"/><text x="500" y="28" font-size="16" font-weight="600" text-anchor="middle" fill="#2b2b2b">Your turn, ten minutes</text><rect x="21" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="45" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="45" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">1</text><text x="66" y="82" font-size="18" font-weight="600" fill="#2b2b2b">Bring a real decision</text><text x="37" y="116" font-size="14" fill="#6b6b6b">hiring, pricing, communication, strategy</text><text x="333" y="113" font-size="18" font-weight="700" text-anchor="middle" fill="#CF4420">AND</text><rect x="354" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="378" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="378" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">2</text><text x="399" y="82" font-size="18" font-weight="600" fill="#2b2b2b">Three or four turns</text><text x="370" y="116" font-size="14" fill="#6b6b6b">read each answer before you write again</text><text x="667" y="113" font-size="18" font-weight="700" text-anchor="middle" fill="#CF4420">AND</text><rect x="688" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#CF4420" stroke-opacity="0.45" stroke-width="2"/><circle cx="712" cy="76" r="13" fill="#CF4420" opacity="0.15"/><text x="712" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#CF4420">3</text><text x="733" y="82" font-size="18" font-weight="600" fill="#2b2b2b">Find ONE moment</text><text x="704" y="116" font-size="14" fill="#6b6b6b">where you can see who held the control</text><text x="500" y="200" font-size="14" text-anchor="middle" fill="#6b6b6b">You drive. Pick a way in below, or invent your own.</text></svg></div>
+    <figcaption class="plib-tile-caption">Tasks for this block</figcaption>
+  </figure>
+</div>
+
+<div class="plib-tiles" id="plib-tiles-27">
+  <figure class="plib-tile">
+    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="The image shows two chat exchanges, one above the other, with an arrow labelled &quot;rephrase&quot; that indicates a swap between them."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="34" y="62" font-size="25" font-weight="600" fill="#2b2b2b">Rephrase</text><text x="352" y="64" font-size="30" text-anchor="end" fill="#630031">&#8646;</text><rect x="34" y="106" width="210" height="40" rx="20" fill="#fff" stroke="#e3dde0"/><text x="52" y="132" font-size="15" fill="#6b6b6b">your first ask</text><rect x="34" y="164" width="332" height="44" rx="22" fill="#CF4420" opacity="0.13"/><text x="52" y="192" font-size="16" font-weight="600" fill="#CF4420">ask it to decide instead</text></svg></div>
+    <figcaption class="plib-tile-caption">Ask the AI tool to help you think through a question. Then ask it about the same question again, and word your request so that you receive a decision from the tool. Compare the two responses.</figcaption>
+  </figure>
+  <figure class="plib-tile">
+    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="The image shows two conversation messages, one above the other, with a question mark. It is labelled push back."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="34" y="62" font-size="25" font-weight="600" fill="#2b2b2b">Push back</text><text x="352" y="64" font-size="30" text-anchor="end" fill="#630031">?</text><rect x="34" y="106" width="210" height="40" rx="20" fill="#fff" stroke="#e3dde0"/><text x="52" y="132" font-size="15" fill="#6b6b6b">your first ask</text><rect x="34" y="164" width="332" height="44" rx="22" fill="#CF4420" opacity="0.13"/><text x="52" y="192" font-size="16" font-weight="600" fill="#CF4420">where is that confidence from?</text></svg></div>
+    <figcaption class="plib-tile-caption">Choose one statement that the AI made and ask where its confidence in that statement came from.</figcaption>
+  </figure>
+  <figure class="plib-tile">
+    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="The image shows two stacked conversation turns and an upward arrow labelled “escalate”."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="34" y="62" font-size="25" font-weight="600" fill="#2b2b2b">Escalate</text><text x="352" y="64" font-size="30" text-anchor="end" fill="#630031">&#8593;</text><rect x="34" y="106" width="210" height="40" rx="20" fill="#fff" stroke="#e3dde0"/><text x="52" y="132" font-size="15" fill="#6b6b6b">your first ask</text><rect x="34" y="164" width="332" height="44" rx="22" fill="#CF4420" opacity="0.13"/><text x="52" y="192" font-size="16" font-weight="600" fill="#CF4420">take a stronger position</text></svg></div>
+    <figcaption class="plib-tile-caption">Ask Hokie AI to take a stronger position than it first offered. Observe how Hokie AI responds.</figcaption>
+  </figure>
+</div>
+<script>(function(){var g=document.getElementById("plib-tiles-27");if(!g)return;var k=[].slice.call(g.children);for(var i=k.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=k[i];k[i]=k[j];k[j]=t;}k.forEach(function(el){g.appendChild(el);});})();</script>
+
+<div class="plib-narration">
+  <p>Your goal is to find the answer to this question: In which specific exchange with the AI can you see whether the AI helped you think or made the decision for you? Consider what you are asking as you write each prompt. Read each response before you write the next prompt. Continue to look for that exchange as you work, because you will write about it.</p>
 </div>
 
 <div class="plib-prompt-m-close" role="region" aria-label="Multi-turn Block M2.1.1, End">
   <div class="plib-m-close-label">
     <span class="plib-prompt-id plib-m-id">M2.1.1</span>
     <span class="plib-prompt-type-label plib-m-label">End of Multi-turn Block</span>
+    <span class="plib-m-step">Do this last</span>
     <span class="plib-ai-badge plib-ai-acknowledge">AI: acknowledge</span>
   </div>
-  <p class="plib-m-close-instruction">When you have finished your exchange, copy this closing marker and paste it into Hokie AI to close the block.</p>
+  <p class="plib-m-close-instruction">Copy this marker and paste it into Hokie AI when you have finished. It closes the block.</p>
   <div class="plib-prompt-text" id="text_m_close_29" data-copy="&#10;----------&#10;### M2.1.1 CLOSE"></div>
   <button class="plib-copy-btn plib-copy-btn-m-close" onclick="copyPrompt('text_m_close_29', this)"
           aria-label="Copy closing marker for block M2.1.1">
@@ -508,27 +513,27 @@ This protocol applies for the remainder of this session.
 <div class="plib-section"><div class="plib-section-n">Section 4 of 5</div><div class="plib-section-t">DISCUSSION</div></div>
 
 <div class="plib-narration">
-  <p>Before you write, two things. First, look at what happened in your own exchange.</p>
+  <p>Before you write, consider two points. First, review what happened in your own exchange.</p>
 </div>
 
 <div class="plib-tiles" id="plib-tiles-33">
   <figure class="plib-tile">
-    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="It hedged. It depends."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="34" y="52" font-size="13" fill="#6b6b6b" letter-spacing="1.2">IT HEDGED</text><text x="34" y="104" font-size="25" font-weight="600" fill="#630031">"It depends"</text><rect x="34" y="144" width="332" height="2" fill="#630031" opacity="0.25"/><text x="34" y="178" font-size="15" fill="#6b6b6b">You wanted a position, it gave you conditions.</text></svg></div>
+    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="Hokie AI used cautious language by saying that the answer depended on other information."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="34" y="52" font-size="13" fill="#6b6b6b" letter-spacing="1.2">IT HEDGED</text><text x="34" y="104" font-size="25" font-weight="600" fill="#630031">"It depends"</text><rect x="34" y="144" width="332" height="2" fill="#630031" opacity="0.25"/><text x="34" y="178" font-size="15" fill="#6b6b6b">You wanted a position, it gave you conditions.</text></svg></div>
   </figure>
   <figure class="plib-tile">
-    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="It committed. You should."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="34" y="52" font-size="13" fill="#6b6b6b" letter-spacing="1.2">IT COMMITTED</text><text x="34" y="104" font-size="25" font-weight="600" fill="#CF4420">"You should"</text><rect x="34" y="144" width="332" height="2" fill="#CF4420" opacity="0.25"/><text x="34" y="178" font-size="15" fill="#6b6b6b">You did not ask it to choose, and it chose.</text></svg></div>
+    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="Hokie AI made a definite recommendation that you should follow."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="34" y="52" font-size="13" fill="#6b6b6b" letter-spacing="1.2">IT COMMITTED</text><text x="34" y="104" font-size="25" font-weight="600" fill="#CF4420">"You should"</text><rect x="34" y="144" width="332" height="2" fill="#CF4420" opacity="0.25"/><text x="34" y="178" font-size="15" fill="#6b6b6b">You did not ask it to choose, and it chose.</text></svg></div>
   </figure>
   <figure class="plib-tile">
-    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="It asked you back. What matters most to you."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="34" y="52" font-size="13" fill="#6b6b6b" letter-spacing="1.2">IT ASKED YOU BACK</text><text x="34" y="104" font-size="25" font-weight="600" fill="#630031">"What matters</text><text x="34" y="138" font-size="25" font-weight="600" fill="#630031">most to you?"</text><rect x="34" y="178" width="332" height="2" fill="#630031" opacity="0.25"/><text x="34" y="212" font-size="15" fill="#6b6b6b">It handed the decision back to you.</text></svg></div>
+    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="Hokie AI asked you to explain your priorities."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="34" y="52" font-size="13" fill="#6b6b6b" letter-spacing="1.2">IT ASKED YOU BACK</text><text x="34" y="104" font-size="25" font-weight="600" fill="#630031">"What matters</text><text x="34" y="138" font-size="25" font-weight="600" fill="#630031">most to you?"</text><rect x="34" y="178" width="332" height="2" fill="#630031" opacity="0.25"/><text x="34" y="212" font-size="15" fill="#6b6b6b">It handed the decision back to you.</text></svg></div>
   </figure>
   <figure class="plib-tile">
-    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="It listed three options and gave no verdict."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="34" y="52" font-size="13" fill="#6b6b6b" letter-spacing="1.2">IT LISTED, YOU PICKED</text><text x="34" y="104" font-size="25" font-weight="600" fill="#CF4420">Three options,</text><text x="34" y="138" font-size="25" font-weight="600" fill="#CF4420">no verdict</text><rect x="34" y="178" width="332" height="2" fill="#CF4420" opacity="0.25"/><text x="34" y="212" font-size="15" fill="#6b6b6b">The choosing stayed with you.</text></svg></div>
+    <div class="plib-tile-svg" style="max-width:400px" role="img" aria-label="Hokie AI listed three options without recommending one."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="Segoe UI,-apple-system,sans-serif"><rect width="400" height="260" rx="10" fill="#faf7f8"/><text x="34" y="52" font-size="13" fill="#6b6b6b" letter-spacing="1.2">IT LISTED, YOU PICKED</text><text x="34" y="104" font-size="25" font-weight="600" fill="#CF4420">Three options,</text><text x="34" y="138" font-size="25" font-weight="600" fill="#CF4420">no verdict</text><rect x="34" y="178" width="332" height="2" fill="#CF4420" opacity="0.25"/><text x="34" y="212" font-size="15" fill="#6b6b6b">The choosing stayed with you.</text></svg></div>
   </figure>
 </div>
 <script>(function(){var g=document.getElementById("plib-tiles-33");if(!g)return;var k=[].slice.call(g.children);for(var i=k.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=k[i];k[i]=k[j];k[j]=t;}k.forEach(function(el){g.appendChild(el);});})();</script>
 
 <div class="plib-narration">
-  <p>Choose up to two that match what happened in your exchange. This is a survey and carries no credit. It is here so the room can see what the whole class ran into.</p>
+  <p>Select no more than two statements that describe what happened in your exchange. This survey does not receive credit. The purpose is to show you what the class encountered.</p>
 </div>
 
 <div class="plib-prompt-q" role="region" aria-label="Structured Response Q2.1.1">
@@ -582,13 +587,13 @@ This protocol applies for the remainder of this session.
 
 <div class="plib-tiles" id="plib-tiles-37">
   <figure class="plib-tile">
-    <div class="plib-tile-svg" style="max-width:1000px" role="img" aria-label="Three boxes joined by AND. The exact words, what it did, where control sat."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 226" font-family="Segoe UI,-apple-system,sans-serif"><rect width="1000" height="226" rx="10" fill="#faf7f8"/><text x="500" y="28" font-size="16" font-weight="600" text-anchor="middle" fill="#2b2b2b">Three minutes with the person next to you</text><rect x="21" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="45" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="45" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">1</text><text x="66" y="82" font-size="18" font-weight="600" fill="#2b2b2b">The exact words</text><text x="37" y="116" font-size="14" fill="#6b6b6b">what you actually typed</text><text x="333" y="113" font-size="18" font-weight="700" text-anchor="middle" fill="#CF4420">AND</text><rect x="354" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="378" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="378" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">2</text><text x="399" y="82" font-size="18" font-weight="600" fill="#2b2b2b">What it did</text><text x="370" y="116" font-size="14" fill="#6b6b6b">how Hokie AI answered</text><text x="667" y="113" font-size="18" font-weight="700" text-anchor="middle" fill="#CF4420">AND</text><rect x="688" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="712" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="712" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">3</text><text x="733" y="82" font-size="18" font-weight="600" fill="#2b2b2b">Where control sat</text><text x="704" y="116" font-size="14" fill="#6b6b6b">and one difference between you two</text><text x="500" y="200" font-size="14" text-anchor="middle" fill="#6b6b6b">One minute each, one minute to compare.</text></svg></div>
-    <figcaption class="plib-tile-caption">Say all three. The third one is where the difference shows up.</figcaption>
+    <div class="plib-tile-svg" style="max-width:1000px" role="img" aria-label="Use three boxes to record the following information:"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 226" font-family="Segoe UI,-apple-system,sans-serif"><rect width="1000" height="226" rx="10" fill="#faf7f8"/><text x="500" y="28" font-size="16" font-weight="600" text-anchor="middle" fill="#2b2b2b">Three minutes with the person next to you</text><rect x="21" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="45" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="45" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">1</text><text x="66" y="82" font-size="18" font-weight="600" fill="#2b2b2b">The exact words</text><text x="37" y="116" font-size="14" fill="#6b6b6b">what you actually typed</text><text x="333" y="113" font-size="18" font-weight="700" text-anchor="middle" fill="#CF4420">AND</text><rect x="354" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="378" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="378" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">2</text><text x="399" y="82" font-size="18" font-weight="600" fill="#2b2b2b">What it did</text><text x="370" y="116" font-size="14" fill="#6b6b6b">how Hokie AI answered</text><text x="667" y="113" font-size="18" font-weight="700" text-anchor="middle" fill="#CF4420">AND</text><rect x="688" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="712" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="712" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">3</text><text x="733" y="82" font-size="18" font-weight="600" fill="#2b2b2b">Where control sat</text><text x="704" y="116" font-size="14" fill="#6b6b6b">and one difference between you two</text><text x="500" y="200" font-size="14" text-anchor="middle" fill="#6b6b6b">One minute each, one minute to compare.</text></svg></div>
+    <figcaption class="plib-tile-caption">State all three points. The third point identifies the difference between your reasoning and Hokie AI's reasoning.</figcaption>
   </figure>
 </div>
 
 <div class="plib-narration">
-  <p>Compare one moment with the person next to you. Say the exact words you used AND what Hokie AI did AND where control sat in that exchange. Use the last minute to find one difference between your two moments.</p>
+  <p>Which exchange with Hokie AI will you compare with the person next to you? Tell your partner the following about that exchange: 1. The exact words you used. 2. How Hokie AI responded. 3. Which of you, you or Hokie AI, produced the reasoning. Use the last minute to answer this question together: How do your two exchanges differ?</p>
 </div>
 
 <div class="plib-section"><div class="plib-section-n">Section 5 of 5</div><div class="plib-section-t">REFLECTION</div></div>
