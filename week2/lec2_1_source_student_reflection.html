@@ -136,6 +136,19 @@
 .plib-discussion-intro{margin:0 0 8px;font-size:14px;line-height:1.6;font-style:italic;color:var(--c-dis-label)}
 .plib-discussion-list{margin:0;padding-left:1.25rem}
 .plib-discussion-list li{font-size:14px;line-height:1.6;margin-bottom:6px;color:var(--c-dis-label)}
+.plib-card{margin:0 0 1.25rem}
+.plib-card-head{font-size:15px;font-weight:600;color:#2b2b2b;margin-bottom:8px}
+.plib-card-list{margin:0 0 12px;padding-left:1.4rem}
+.plib-card-list li{font-size:14px;line-height:1.7;margin-bottom:6px}
+.plib-card-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.7rem;background:#faf7f8;border-radius:10px;padding:.9rem}
+.plib-card-box{background:#fff;border:2px solid rgba(99,0,49,.45);border-radius:10px;padding:.8rem .9rem}
+.plib-card-n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:rgba(99,0,49,.15);color:#630031;font-size:15px;font-weight:700;margin-bottom:6px}
+.plib-card-label{font-size:17px;font-weight:600;color:#2b2b2b;line-height:1.35}
+.plib-card-gloss{font-size:14px;color:#6b6b6b;margin-top:4px;line-height:1.5}
+.plib-card-note{font-size:13px;font-weight:600;color:#CF4420;margin-top:6px}
+.plib-card-foot{font-size:14px;color:#6b6b6b;margin-top:8px}
+.plib-card-caption{font-size:13px;color:#6b6b6b;margin-top:6px;font-style:italic}
+.plib-card-script{font-size:13px;color:#630031;margin-top:6px;border-left:3px solid rgba(99,0,49,.4);padding-left:10px}
 .plib-scenarios{margin-bottom:1rem}
 .plib-scenarios-label{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#630031;font-weight:700;margin-bottom:8px}
 .plib-scenario-card{background:var(--c-ctx-s-bg);border:1px solid var(--c-ctx-s-border);border-left:4px solid #630031;border-radius:var(--radius);padding:.7rem 1rem;margin-bottom:.6rem}
@@ -272,18 +285,45 @@
 
 <div class="plib-section"><div class="plib-section-n">Section 5 of 5</div><div class="plib-section-t">REFLECTION</div></div>
 
-<div class="plib-tiles" id="plib-tiles-40">
-  <figure class="plib-tile">
-    <div class="plib-tile-svg" style="max-width:1000px" role="img" aria-label="The questions for your reflection are listed below."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 210" font-family="Segoe UI,-apple-system,sans-serif"><rect width="1000" height="210" rx="10" fill="#faf7f8"/><rect x="21" y="46" width="208" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="45" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="45" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">1</text><text x="66" y="82" font-size="18" font-weight="600" fill="#2b2b2b">What you asked</text><text x="37" y="116" font-size="14" fill="#6b6b6b">the words you actually typed</text><text x="250" y="113" font-size="18" font-weight="700" text-anchor="middle" fill="#CF4420">AND</text><rect x="271" y="46" width="208" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="295" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="295" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">2</text><text x="316" y="82" font-size="18" font-weight="600" fill="#2b2b2b">What it did</text><text x="287" y="116" font-size="14" fill="#6b6b6b">how Hokie AI answered</text><text x="500" y="113" font-size="18" font-weight="700" text-anchor="middle" fill="#CF4420">AND</text><rect x="521" y="46" width="208" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="545" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="545" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">3</text><text x="566" y="82" font-size="18" font-weight="600" fill="#2b2b2b">Who held control</text><text x="537" y="116" font-size="14" fill="#6b6b6b">what that exchange showed</text><text x="750" y="113" font-size="18" font-weight="700" text-anchor="middle" fill="#CF4420">AND</text><rect x="771" y="46" width="208" height="122" rx="10" fill="#fff" stroke="#CF4420" stroke-opacity="0.45" stroke-width="2"/><circle cx="795" cy="76" r="13" fill="#CF4420" opacity="0.15"/><text x="795" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#CF4420">4</text><text x="816" y="82" font-size="18" font-weight="600" fill="#2b2b2b">Why</text><text x="787" y="116" font-size="14" fill="#6b6b6b">what about your wording did it</text><text x="787" y="146" font-size="13" font-weight="600" fill="#CF4420">the one most people skip</text><text x="500" y="28" font-size="16" font-weight="600" text-anchor="middle" fill="#2b2b2b">All four, in 80 to 160 words</text></svg></div>
-    <figcaption class="plib-tile-caption">Answer all four questions in your reflection.</figcaption>
-  </figure>
+<div class="plib-card">
+  <div class="plib-card-head">All four, in 80 to 160 words</div>
+  <ol class="plib-card-list">
+    <li>What did you ask Hokie AI?</li>
+    <li>How did Hokie AI respond?</li>
+    <li>Which of you produced the reasoning in the response?</li>
+    <li>Which words in your prompt led to that result?</li>
+  </ol>
+  <div class="plib-card-row" data-boxes="4">
+    <div class="plib-card-box">
+      <span class="plib-card-n" aria-hidden="true">1</span>
+      <div class="plib-card-label">Your typed prompt</div>
+      <div class="plib-card-gloss">the words you typed</div>
+    </div>
+    <div class="plib-card-box">
+      <span class="plib-card-n" aria-hidden="true">2</span>
+      <div class="plib-card-label">Hokie AI's response</div>
+      <div class="plib-card-gloss">how it answered your prompt</div>
+    </div>
+    <div class="plib-card-box">
+      <span class="plib-card-n" aria-hidden="true">3</span>
+      <div class="plib-card-label">Source of the reasoning</div>
+      <div class="plib-card-gloss">you or Hokie AI</div>
+    </div>
+    <div class="plib-card-box">
+      <span class="plib-card-n" aria-hidden="true">4</span>
+      <div class="plib-card-label">Words that shaped the result</div>
+      <div class="plib-card-gloss">specific words or wording features</div>
+      <div class="plib-card-note">requires the most care</div>
+    </div>
+  </div>
+  <div class="plib-card-foot">Answer all four questions in your reflection.</div>
+  <div class="plib-card-caption">Answer all four questions in your reflection.</div>
 </div>
 
 <div class="plib-narration">
   <p>Write your reflection in your own words. Complete it without help from Hokie AI. Select one specific moment from your exploration. Focus on the difference between Hokie AI helping you develop your thinking and Hokie AI producing the decision.</p>
-  <p>Answer these four questions about that moment: 1. What did you ask? 2. How did Hokie AI respond? 3. Which of you produced the reasoning in the response? 4. Which words in your prompt led to that result?</p>
   <p>Question 4 requires the most care. A statement that your wording mattered is not sufficient. Identify the specific words or features of your wording that led to the result.</p>
-  <p>Write 80 to 160 words about that moment. Focus on the moment rather than the entire conversation.</p>
+  <p>Write 80 to 160 words about that moment. Do not summarize the entire conversation.</p>
 </div>
 
 <div class="plib-prompt-r" role="region" aria-label="Contribution R2.1.1">

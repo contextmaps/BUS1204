@@ -136,6 +136,19 @@
 .plib-discussion-intro{margin:0 0 8px;font-size:14px;line-height:1.6;font-style:italic;color:var(--c-dis-label)}
 .plib-discussion-list{margin:0;padding-left:1.25rem}
 .plib-discussion-list li{font-size:14px;line-height:1.6;margin-bottom:6px;color:var(--c-dis-label)}
+.plib-card{margin:0 0 1.25rem}
+.plib-card-head{font-size:15px;font-weight:600;color:#2b2b2b;margin-bottom:8px}
+.plib-card-list{margin:0 0 12px;padding-left:1.4rem}
+.plib-card-list li{font-size:14px;line-height:1.7;margin-bottom:6px}
+.plib-card-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.7rem;background:#faf7f8;border-radius:10px;padding:.9rem}
+.plib-card-box{background:#fff;border:2px solid rgba(99,0,49,.45);border-radius:10px;padding:.8rem .9rem}
+.plib-card-n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:rgba(99,0,49,.15);color:#630031;font-size:15px;font-weight:700;margin-bottom:6px}
+.plib-card-label{font-size:17px;font-weight:600;color:#2b2b2b;line-height:1.35}
+.plib-card-gloss{font-size:14px;color:#6b6b6b;margin-top:4px;line-height:1.5}
+.plib-card-note{font-size:13px;font-weight:600;color:#CF4420;margin-top:6px}
+.plib-card-foot{font-size:14px;color:#6b6b6b;margin-top:8px}
+.plib-card-caption{font-size:13px;color:#6b6b6b;margin-top:6px;font-style:italic}
+.plib-card-script{font-size:13px;color:#630031;margin-top:6px;border-left:3px solid rgba(99,0,49,.4);padding-left:10px}
 .plib-scenarios{margin-bottom:1rem}
 .plib-scenarios-label{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#630031;font-weight:700;margin-bottom:8px}
 .plib-scenario-card{background:var(--c-ctx-s-bg);border:1px solid var(--c-ctx-s-border);border-left:4px solid #630031;border-radius:var(--radius);padding:.7rem 1rem;margin-bottom:.6rem}
@@ -298,10 +311,31 @@
 </div>
 <script>(function(){var g=document.getElementById("plib-tiles-6");if(!g)return;var k=[].slice.call(g.children);for(var i=k.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=k[i];k[i]=k[j];k[j]=t;}k.forEach(function(el){g.appendChild(el);});})();</script>
 
-<div class="plib-tiles" id="plib-tiles-7">
-  <figure class="plib-tile">
-    <div class="plib-tile-svg" style="max-width:1000px" role="img" aria-label="Three boxes are joined by AND. Which box contains the decision? Where is that box located?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 226" font-family="Segoe UI,-apple-system,sans-serif"><rect width="1000" height="226" rx="10" fill="#faf7f8"/><text x="500" y="28" font-size="16" font-weight="600" text-anchor="middle" fill="#2b2b2b">Your turn, out loud</text><rect x="21" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="45" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="45" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">1</text><text x="66" y="82" font-size="18" font-weight="600" fill="#2b2b2b">Name one</text><text x="37" y="116" font-size="14" fill="#6b6b6b">something you used this week</text><text x="333" y="113" font-size="18" font-weight="700" text-anchor="middle" fill="#CF4420">AND</text><rect x="354" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="378" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="378" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">2</text><text x="399" y="82" font-size="18" font-weight="600" fill="#2b2b2b">That decided</text><text x="370" y="116" font-size="14" fill="#6b6b6b">it made a choice for you</text><text x="667" y="113" font-size="18" font-weight="700" text-anchor="middle" fill="#CF4420">AND</text><rect x="688" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="712" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="712" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">3</text><text x="733" y="82" font-size="18" font-weight="600" fill="#2b2b2b">Say where it sits</text><text x="704" y="116" font-size="14" fill="#6b6b6b">nearer collaborator or nearer decider</text><text x="500" y="200" font-size="14" text-anchor="middle" fill="#6b6b6b">No wrong answers. Hands up.</text></svg></div>
-  </figure>
+<div class="plib-card">
+  <div class="plib-card-head">Your turn, out loud</div>
+  <ol class="plib-card-list">
+    <li>Name something you used this week that made a choice for you.</li>
+    <li>What choice was made for you when you used it?</li>
+    <li>Was it closer to a collaborator that helped you decide, or to a decider that made the choice for you?</li>
+  </ol>
+  <div class="plib-card-row" data-boxes="3">
+    <div class="plib-card-box">
+      <span class="plib-card-n" aria-hidden="true">1</span>
+      <div class="plib-card-label">Something you used</div>
+      <div class="plib-card-gloss">during this week</div>
+    </div>
+    <div class="plib-card-box">
+      <span class="plib-card-n" aria-hidden="true">2</span>
+      <div class="plib-card-label">The choice made</div>
+      <div class="plib-card-gloss">what was decided for you</div>
+    </div>
+    <div class="plib-card-box">
+      <span class="plib-card-n" aria-hidden="true">3</span>
+      <div class="plib-card-label">Collaborator or decider</div>
+      <div class="plib-card-gloss">which one it was closer to</div>
+    </div>
+  </div>
+  <div class="plib-card-foot">No wrong answers. Hands up.</div>
 </div>
 
 <div class="plib-context plib-context-student">
@@ -468,11 +502,32 @@ This protocol applies for the remainder of this session.
   <p>From here you direct the conversation. The first card below states the task for this block, and the three cards after it show ways to begin.</p>
 </div>
 
-<div class="plib-tiles" id="plib-tiles-26">
-  <figure class="plib-tile">
-    <div class="plib-tile-svg" style="max-width:1000px" role="img" aria-label="Three boxes are joined by the word AND. Bring a real decision to your conversation with Hokie AI. Continue the conversation for three or four exchanges. Then look back at the conversation. Which moment in it would you choose?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 226" font-family="Segoe UI,-apple-system,sans-serif"><rect width="1000" height="226" rx="10" fill="#faf7f8"/><text x="500" y="28" font-size="16" font-weight="600" text-anchor="middle" fill="#2b2b2b">Your turn, ten minutes</text><rect x="21" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="45" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="45" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">1</text><text x="66" y="82" font-size="18" font-weight="600" fill="#2b2b2b">Bring a real decision</text><text x="37" y="116" font-size="14" fill="#6b6b6b">hiring, pricing, communication, strategy</text><text x="333" y="113" font-size="18" font-weight="700" text-anchor="middle" fill="#CF4420">AND</text><rect x="354" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="378" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="378" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">2</text><text x="399" y="82" font-size="18" font-weight="600" fill="#2b2b2b">Three or four turns</text><text x="370" y="116" font-size="14" fill="#6b6b6b">read each answer before you write again</text><text x="667" y="113" font-size="18" font-weight="700" text-anchor="middle" fill="#CF4420">AND</text><rect x="688" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#CF4420" stroke-opacity="0.45" stroke-width="2"/><circle cx="712" cy="76" r="13" fill="#CF4420" opacity="0.15"/><text x="712" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#CF4420">3</text><text x="733" y="82" font-size="18" font-weight="600" fill="#2b2b2b">Find ONE moment</text><text x="704" y="116" font-size="14" fill="#6b6b6b">where you can see who held the control</text><text x="500" y="200" font-size="14" text-anchor="middle" fill="#6b6b6b">You drive. Pick a way in below, or invent your own.</text></svg></div>
-    <figcaption class="plib-tile-caption">Tasks for this block</figcaption>
-  </figure>
+<div class="plib-card">
+  <div class="plib-card-head">Your turn, ten minutes</div>
+  <ol class="plib-card-list">
+    <li>Bring a real decision about hiring, pricing, communication or strategy to your conversation with the AI.</li>
+    <li>Send three or four messages, and read each answer before you write your next message.</li>
+    <li>Which exchange in your conversation shows whether you or the AI produced the reasoning?</li>
+  </ol>
+  <div class="plib-card-row" data-boxes="3">
+    <div class="plib-card-box">
+      <span class="plib-card-n" aria-hidden="true">1</span>
+      <div class="plib-card-label">A real decision</div>
+      <div class="plib-card-gloss">Hiring, pricing, communication or strategy</div>
+    </div>
+    <div class="plib-card-box">
+      <span class="plib-card-n" aria-hidden="true">2</span>
+      <div class="plib-card-label">Three or four messages</div>
+      <div class="plib-card-gloss">Read each answer before replying</div>
+    </div>
+    <div class="plib-card-box">
+      <span class="plib-card-n" aria-hidden="true">3</span>
+      <div class="plib-card-label">Your chosen exchange</div>
+      <div class="plib-card-gloss">Who produced the reasoning</div>
+    </div>
+  </div>
+  <div class="plib-card-foot">You drive. Pick a way in below, or invent your own.</div>
+  <div class="plib-card-caption">Tasks for this block</div>
 </div>
 
 <div class="plib-tiles" id="plib-tiles-27">
@@ -585,15 +640,36 @@ This protocol applies for the remainder of this session.
   </button>
 </div>
 
-<div class="plib-tiles" id="plib-tiles-37">
-  <figure class="plib-tile">
-    <div class="plib-tile-svg" style="max-width:1000px" role="img" aria-label="Use three boxes to record the following information:"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 226" font-family="Segoe UI,-apple-system,sans-serif"><rect width="1000" height="226" rx="10" fill="#faf7f8"/><text x="500" y="28" font-size="16" font-weight="600" text-anchor="middle" fill="#2b2b2b">Three minutes with the person next to you</text><rect x="21" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="45" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="45" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">1</text><text x="66" y="82" font-size="18" font-weight="600" fill="#2b2b2b">The exact words</text><text x="37" y="116" font-size="14" fill="#6b6b6b">what you actually typed</text><text x="333" y="113" font-size="18" font-weight="700" text-anchor="middle" fill="#CF4420">AND</text><rect x="354" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="378" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="378" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">2</text><text x="399" y="82" font-size="18" font-weight="600" fill="#2b2b2b">What it did</text><text x="370" y="116" font-size="14" fill="#6b6b6b">how Hokie AI answered</text><text x="667" y="113" font-size="18" font-weight="700" text-anchor="middle" fill="#CF4420">AND</text><rect x="688" y="46" width="291" height="122" rx="10" fill="#fff" stroke="#630031" stroke-opacity="0.45" stroke-width="2"/><circle cx="712" cy="76" r="13" fill="#630031" opacity="0.15"/><text x="712" y="82" font-size="15" font-weight="700" text-anchor="middle" fill="#630031">3</text><text x="733" y="82" font-size="18" font-weight="600" fill="#2b2b2b">Where control sat</text><text x="704" y="116" font-size="14" fill="#6b6b6b">and one difference between you two</text><text x="500" y="200" font-size="14" text-anchor="middle" fill="#6b6b6b">One minute each, one minute to compare.</text></svg></div>
-    <figcaption class="plib-tile-caption">State all three points. The third point identifies the difference between your reasoning and Hokie AI's reasoning.</figcaption>
-  </figure>
+<div class="plib-card">
+  <div class="plib-card-head">Three minutes with the person next to you</div>
+  <ol class="plib-card-list">
+    <li>Tell your partner the exact words you typed to Hokie AI.</li>
+    <li>Describe how Hokie AI responded to your words.</li>
+    <li>Say which of you, you or Hokie AI, produced the reasoning.</li>
+  </ol>
+  <div class="plib-card-row" data-boxes="3">
+    <div class="plib-card-box">
+      <span class="plib-card-n" aria-hidden="true">1</span>
+      <div class="plib-card-label">Your exact words</div>
+      <div class="plib-card-gloss">what you typed</div>
+    </div>
+    <div class="plib-card-box">
+      <span class="plib-card-n" aria-hidden="true">2</span>
+      <div class="plib-card-label">Hokie AI's response</div>
+      <div class="plib-card-gloss">how Hokie AI answered</div>
+    </div>
+    <div class="plib-card-box">
+      <span class="plib-card-n" aria-hidden="true">3</span>
+      <div class="plib-card-label">Source of the reasoning</div>
+      <div class="plib-card-gloss">you or Hokie AI</div>
+    </div>
+  </div>
+  <div class="plib-card-foot">One minute each, one minute to compare.</div>
+  <div class="plib-card-caption">State all three points. The third point identifies the difference between your reasoning and Hokie AI's reasoning.</div>
 </div>
 
 <div class="plib-narration">
-  <p>Which exchange with Hokie AI will you compare with the person next to you? Tell your partner the following about that exchange: 1. The exact words you used. 2. How Hokie AI responded. 3. Which of you, you or Hokie AI, produced the reasoning. Use the last minute to answer this question together: How do your two exchanges differ?</p>
+  <p>Which exchange with Hokie AI will you compare with the person next to you? Tell your partner about that exchange. Use the last minute to answer this question together: How do your two exchanges differ?</p>
 </div>
 
 <div class="plib-section"><div class="plib-section-n">Section 5 of 5</div><div class="plib-section-t">REFLECTION</div></div>
